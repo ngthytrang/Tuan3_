@@ -1,29 +1,18 @@
-﻿@using Microsoft.AspNetCore.Identity
-@using _31241026274_NguyenLinhThuyTrang.Models
-@using _31241026274_NguyenLinhThuyTrang.Extension
+@using Microsoft.AspNetCore.Identity
 @inject SignInManager<IdentityUser> SignInManager
-@inject UserManager<IdentityUser> UserManager
 
-<ul class="navbar-nav">
-@if (SignInManager.IsSignedIn(User))
-{
-    <li class="nav-item">
-        <a  class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @User.Identity?.Name!</a>
-    </li>
-    <li class="nav-item">
-        <form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-            <button  type="submit" class="nav-link btn btn-link text-dark">Logout</button>
+<div class="account-links">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <a class="store-nav-link" asp-area="Identity" asp-page="/Account/Manage/Index"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-user"></use></svg> <span>Tài khoản</span></a>
+        <form asp-area="Identity" asp-page="/Account/Logout"
+              asp-route-returnUrl="@Url.Action("Index", "Movies", new { area = "" })">
+            <button type="submit" class="store-nav-link">Đăng xuất</button>
         </form>
-    </li>
-}
-else
-{
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Register</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Login</a>
-    </li>
-}
-</ul>
-@await Html.PartialAsync("/Views/Movies/Summary.cshtml", Context.Session.Get<HoaDon>("HoaDon"))
+    }
+    else
+    {
+        <a class="store-nav-link" asp-area="Identity" asp-page="/Account/Register">Đăng ký</a>
+        <a class="store-nav-link" asp-area="Identity" asp-page="/Account/Login"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-user"></use></svg> <span>Đăng nhập</span></a>
+    }
+</div>

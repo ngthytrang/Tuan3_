@@ -1,28 +1,92 @@
-@model IEnumerable<_31241026274_NguyenLinhThuyTrang.Models.Movie>
+@model IEnumerable<Movie>
+@using System.Globalization
 
 @{
     ViewData["Title"] = "Danh sách phim";
+    var money = CultureInfo.GetCultureInfo("vi-VN");
+    var movies = Model.ToList();
+    var covers = movies.Where(movie => !string.IsNullOrWhiteSpace(movie.PicturePath) &&
+                                       !movie.PicturePath.StartsWith("/images/no-image"))
+                       .Take(3)
+                       .ToList();
 }
 
-<h2>31241026274 - Nguyễn Linh Thùy Trang</h2>
-
-<div class="container">
-    <div class="row">
-        @foreach (var item in Model)
+<header class="catalog-hero">
+    <div class="hero-copy">
+        <div class="hero-ticket" aria-hidden="true">
+            <svg class="store-icon" focusable="false"><use href="#icon-ticket"></use></svg>
+        </div>
+        <h1>Cửa hàng <span>phim</span></h1>
+        <a class="btn btn-primary" href="#danh-sach-phim">
+            <svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg>
+            <span>Khám phá phim</span>
+        </a>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+        @foreach (var movie in covers)
         {
-            <div class="col-md-4 mb-4">
-                <img src="@(item.PicturePath ?? "/images/no-image.jpg")"
-                     alt="@item.Title" style="width: 200px; max-width: 100%;" />
+            <div class="hero-poster"><img src="@movie.PicturePath" alt="" /></div>
+        }
+        <svg class="store-icon hero-sparkle hero-sparkle-top" focusable="false"><use href="#icon-sparkle"></use></svg>
+        <svg class="store-icon hero-sparkle hero-sparkle-bottom" focusable="false"><use href="#icon-sparkle"></use></svg>
+        <span class="hero-popcorn">
+            <svg class="store-icon" focusable="false"><use href="#icon-popcorn"></use></svg>
+        </span>
+    </div>
+</header>
 
-                <p><strong>Tiêu đề:</strong> @item.Title</p>
-                <p><strong>Xếp hạng:</strong> @item.Rated</p>
-                <p><strong>Giá:</strong> @Html.DisplayFor(modelItem => item.Price) ₫</p>
-                <p><strong>Tóm tắt:</strong> @item.Summary</p>
-                <p><strong>Ngày phát hành:</strong> @item.ReleaseDate.ToString("dd/MM/yyyy")</p>
-                <p><strong>Thể loại:</strong> @item.GenreObj?.Name</p>
+<div class="catalog-heading">
+    <h2 id="danh-sach-phim" tabindex="-1">
+        <span class="catalog-icon"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-film"></use></svg></span>
+        Danh sách phim
+    </h2>
+    <span class="catalog-count">@movies.Count phim</span>
+</div>
 
-                <a class="btn btn-primary" asp-action="AddToCart" asp-route-id="@item.ID">Mua</a>
-            </div>
+@if (movies.Count == 0)
+{
+    <p class="store-panel">Danh mục đang trống.</p>
+}
+else
+{
+    <div class="movie-grid">
+        @foreach (var movie in movies)
+        {
+            var poster = string.IsNullOrWhiteSpace(movie.PicturePath) ||
+                         movie.PicturePath == "/images/no-image.jpg"
+                ? "/images/no-image.jpeg"
+                : movie.PicturePath;
+
+            <article class="movie-card">
+                <div class="poster-frame">
+                    <img src="@poster" alt="Poster @movie.Title" loading="lazy" />
+                </div>
+                <div class="movie-content">
+                    <div class="movie-meta">
+                        @if (!string.IsNullOrWhiteSpace(movie.GenreObj?.Name))
+                        {
+                            <span class="genre-label">
+                                <svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-ticket"></use></svg>
+                                @movie.GenreObj.Name
+                            </span>
+                        }
+                        <span class="movie-rating" aria-label="Xếp hạng @movie.Rated trên 5">
+                            <svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg> @movie.Rated/5
+                        </span>
+                    </div>
+                    <h3>@movie.Title</h3>
+                    <p class="movie-date"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg> <span>Phát hành @movie.ReleaseDate.ToString("dd/MM/yyyy")</span></p>
+                    @if (!string.IsNullOrWhiteSpace(movie.Summary))
+                    {
+                        <p class="movie-description">@movie.Summary</p>
+                    }
+                    <div class="movie-actions">
+                        <strong class="movie-price">@movie.Price.ToString("N0", money) ₫</strong>
+                        <a class="btn btn-primary" asp-action="AddToCart" asp-route-id="@movie.ID"
+                           aria-label="Thêm @movie.Title vào giỏ"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-cart"></use></svg> <span>Thêm vào giỏ</span></a>
+                    </div>
+                </div>
+            </article>
         }
     </div>
-</div>
+}

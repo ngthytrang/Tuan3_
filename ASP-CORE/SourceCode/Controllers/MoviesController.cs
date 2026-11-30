@@ -50,6 +50,13 @@ private async Task<string> SaveImageAsync(IFormFile file)
 
     return "/images/" + fileName;
 }
+[HttpGet]
+public IActionResult Cart()
+{
+    var order = HttpContext.Session.Get<HoaDon>("HoaDon");
+    return View("AddToCart", order);
+}
+
 public ActionResult AddToCart(int id)
 {
     var movie = _context.Movies.Find(id);

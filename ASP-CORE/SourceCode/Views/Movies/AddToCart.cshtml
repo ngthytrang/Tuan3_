@@ -1,48 +1,58 @@
-@model _31241026274_NguyenLinhThuyTrang.Models.HoaDon
+@model HoaDon
+@using System.Globalization
 
 @{
     ViewData["Title"] = "Giỏ hàng";
+    var money = CultureInfo.GetCultureInfo("vi-VN");
 }
 
-<h2>Giỏ hàng</h2>
+<h1 class="page-heading"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-cart"></use></svg> <span>Giỏ hàng</span></h1>
 
-<table id="cartTable" class="table">
-    <thead>
-        <tr>
-            <th>Số lượng</th>
-            <th>Sản phẩm</th>
-            <th class="text-end">Đơn giá</th>
-            <th class="text-end">Thành tiền</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model.ChiTietHoaDons)
-        {
-            <tr>
-                <td>@item.SoLuong</td>
-                <td>@item.MovieObj.Title</td>
-                <td class="text-end">@item.MovieObj.Price.ToString("N0") ₫</td>
-                <td class="text-end">@((item.SoLuong * item.MovieObj.Price).ToString("N0")) ₫</td>
-                <td>
-                    <a class="btn btn-sm btn-warning"
-                       asp-action="RemoveFromCart" asp-route-maMovies="@item.MaMovie">
-                        Xóa
-                    </a>
-                </td>
-            </tr>
-        }
-    </tbody>
-    <tfoot>
-        <tr>
-            <th colspan="3" class="text-end">Tổng tiền</th>
-            <th class="text-end">@Model.TongTien.ToString("N0") ₫</th>
-            <td></td>
-        </tr>
-    </tfoot>
-</table>
+@if (Model.ChiTietHoaDons.Count == 0)
+{
+    <section class="store-panel empty-cart">
+        <span class="panel-icon"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-bag"></use></svg></span>
+        <p>Giỏ hàng của bạn đang trống.</p>
+        <a class="btn btn-primary" asp-action="Index"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-film"></use></svg> <span>Xem danh sách phim</span></a>
+    </section>
+}
+else
+{
+    <div class="store-panel cart-panel">
+        <table id="cartTable" class="cart-table">
+            <thead>
+                <tr>
+                    <th scope="col">Sản phẩm</th>
+                    <th scope="col">Số lượng</th>
+                    <th scope="col">Đơn giá</th>
+                    <th scope="col">Thành tiền</th>
+                    <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.ChiTietHoaDons)
+                {
+                    <tr>
+                        <th scope="row" class="cart-title">@item.MovieObj.Title</th>
+                        <td><span class="cart-mobile-label">Số lượng</span>@item.SoLuong</td>
+                        <td><span class="cart-mobile-label">Đơn giá</span>@item.MovieObj.Price.ToString("N0", money) ₫</td>
+                        <td><span class="cart-mobile-label">Thành tiền</span>@((item.SoLuong * item.MovieObj.Price).ToString("N0", money)) ₫</td>
+                        <td>
+                            <a class="btn btn-outline-secondary" asp-action="RemoveFromCart"
+                               asp-route-maMovies="@item.MaMovie" aria-label="Xóa @item.MovieObj.Title khỏi giỏ"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-trash"></use></svg> <span>Xóa</span></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
 
-<div class="text-center">
-    <a class="btn btn-outline-primary" asp-action="Index">Tiếp tục mua sắm</a>
-    <a class="btn btn-primary" asp-action="Checkout">Thanh toán</a>
-</div>
+        <div class="cart-total">
+            <span>Tổng tiền</span>
+            <strong>@Model.TongTien.ToString("N0", money) ₫</strong>
+        </div>
+    </div>
+    <div class="store-actions">
+        <a class="btn btn-outline-secondary" asp-action="Index"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-back"></use></svg> <span>Tiếp tục mua sắm</span></a>
+        <a class="btn btn-primary" asp-action="Checkout"><span>Thanh toán</span> <svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"></use></svg></a>
+    </div>
+}

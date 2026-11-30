@@ -4,37 +4,40 @@
     ViewData["Title"] = "Thanh toán";
 }
 
-<h2>Thông tin giao hàng</h2>
-<p>Nhập thông tin người nhận để hoàn tất đơn hàng.</p>
+<h1 class="page-heading"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-bag"></use></svg> <span>Thanh toán</span></h1>
+<p class="text-muted">Nhập thông tin người nhận để hoàn tất đơn hàng.</p>
 
-<form asp-action="Checkout" method="post">
+<form asp-action="Checkout" method="post" class="store-panel checkout-form">
     <div asp-validation-summary="All" class="text-danger"></div>
 
     <div class="mb-3">
         <label asp-for="Name" class="form-label"></label>
-        <input asp-for="Name" class="form-control" />
+        <input asp-for="Name" class="form-control" autocomplete="name" />
         <span asp-validation-for="Name" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="Email" class="form-label"></label>
-        <input asp-for="Email" class="form-control" />
+        <input asp-for="Email" class="form-control" autocomplete="email" />
         <span asp-validation-for="Email" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="Address" class="form-label"></label>
-        <input asp-for="Address" class="form-control" />
+        <input asp-for="Address" class="form-control" autocomplete="street-address" />
         <span asp-validation-for="Address" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="Mobile" class="form-label"></label>
-        <input asp-for="Mobile" class="form-control" />
+        <input asp-for="Mobile" class="form-control" autocomplete="tel" />
         <span asp-validation-for="Mobile" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">Hoàn thành</button>
+    <div class="store-actions">
+        <a class="btn btn-outline-secondary" asp-action="Cart"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-back"></use></svg> <span>Về giỏ hàng</span></a>
+        <button type="submit" class="btn btn-primary"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> <span>Đặt hàng</span></button>
+    </div>
 </form>
 
 @section Scripts {

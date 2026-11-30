@@ -1,9 +1,9 @@
-@model _31241026274_NguyenLinhThuyTrang.Models.HoaDon
+@model HoaDon
 
-<div class="navbar-text ms-3">
-    <strong>Giỏ hàng của bạn:</strong>
-    @Model.ChiTietHoaDons.Sum(item => item.SoLuong) sản phẩm,
-    @Model.TongTien.ToString("N0") ₫
-    <a class="btn btn-outline-primary btn-sm ms-2"
-       asp-controller="Movies" asp-action="Checkout">Thanh toán</a>
-</div>
+@{
+    var quantity = Model.ChiTietHoaDons.Sum(item => item.SoLuong);
+}
+
+<a class="cart-link" asp-area="" asp-controller="Movies" asp-action="Cart" aria-label="Giỏ hàng, @quantity sản phẩm">
+    <svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-cart"></use></svg> <span class="cart-link-label">Giỏ hàng</span> <span class="cart-count">@quantity</span>
+</a>
