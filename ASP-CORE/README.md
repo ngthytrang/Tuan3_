@@ -1,8 +1,8 @@
-# Rạp phim pastel — Cửa hàng phim ASP.NET Core MVC
+# Cửa hàng phim trực tuyến — ASP.NET Core MVC
 
 Bài thực hành cá nhân của **Nguyễn Linh Thùy Trang** · **MSSV 31241026274** · **Lớp 26C1INF50902701**.
 
-Ứng dụng mô phỏng cửa hàng phim trực tuyến, từ quản lý phim và thể loại đến giỏ hàng, đặt hàng và lưu hóa đơn. Giao diện dùng tông pastel, poster tỷ lệ 3:2 và bố cục tự đổi số cột theo kích thước màn hình.
+Ứng dụng mô phỏng cửa hàng phim trực tuyến, từ quản lý phim và thể loại đến giỏ hàng, đặt hàng và lưu hóa đơn. Giao diện Galaxy dùng banner tự chuyển poster và bố cục tự đổi số cột theo kích thước màn hình.
 
 ## Chức năng
 
@@ -103,4 +103,10 @@ dotnet publish -c Release -o ./publish
 
 Trên Somee, cấu hình kết nối SQL Server cho môi trường chạy. Nén **nội dung bên trong** thư mục `publish` để `web.config` nằm ở gốc tệp ZIP. Dùng **Upload and Extract** trong File Manager để giải nén vào thư mục gốc của website. Poster có đường dẫn `/images/...` cần có tệp tương ứng trong `wwwroot/images` trên hosting.
 
-[Địa chỉ Somee của bài thực hành](http://uehmovie31241026274.somee.com/)
+**Website công khai:** [Mở cửa hàng phim trên Somee qua HTTP](http://uehmovie31241026274.somee.com/).
+
+Nếu bấm từ GitHub mà trình duyệt chuyển sang HTTPS hoặc báo lỗi kết nối, sao chép nguyên địa chỉ dưới đây vào thanh địa chỉ, giữ phần `http://`:
+
+```text
+http://uehmovie31241026274.somee.com/
+```
