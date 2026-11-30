@@ -1,78 +1,106 @@
-# E-commerce UI Improvement — Bài tập cá nhân Buổi 1 và Buổi 2
+# Rạp phim pastel — Cửa hàng phim ASP.NET Core MVC
 
-- **Sinh viên:** Nguyễn Linh Thùy Trang
-- **MSSV:** 31241026274
-- **Môn học:** Phát triển ứng dụng WEB/TMĐT
-- **Giảng viên:** TS. Nguyễn Mạnh Tuấn
+Bài thực hành cá nhân của **Nguyễn Linh Thùy Trang** · **MSSV 31241026274** · **Lớp 26C1INF50902701**.
 
-## 1. Giới thiệu bài tập
+Ứng dụng mô phỏng cửa hàng phim trực tuyến, từ quản lý phim và thể loại đến giỏ hàng, đặt hàng và lưu hóa đơn. Giao diện dùng tông pastel, poster tỷ lệ 3:2 và bố cục tự đổi số cột theo kích thước màn hình.
 
-Dự án cải tiến giao diện danh mục sản phẩm chăm sóc da mặt, tiếp tục phát triển từ bài Buổi 1. Buổi 2 tập trung thực hành HTML5, CSS selector, Box Model, Flexbox, CSS Grid và trạng thái tương tác.
+## Chức năng
 
-Đây là thiết kế độc lập phục vụ học tập, không phải website bán hàng chính thức của Guardian. Ảnh SVG, tên, giá và thời điểm sử dụng của bốn sản phẩm đều là dữ liệu minh họa.
-
-## 2. Website tham khảo và khu vực cải tiến
-
-- **Website tham khảo:** [Guardian Việt Nam](https://www.guardian.com.vn/).
-- **Khu vực cải tiến:** danh mục chăm sóc da mặt, bộ lọc và danh sách sản phẩm.
-- **Định hướng:** giúp người xem nhận biết nhóm sản phẩm, thu hẹp lựa chọn và đọc thông tin sản phẩm rõ hơn.
-
-Buổi 1 đã xây dựng bốn thẻ sản phẩm, lựa chọn danh mục, bộ lọc thời điểm và giá, sắp xếp giá, số kết quả và trạng thái không có kết quả. JavaScript trong `filter.js` phục vụ các chức năng lọc và sắp xếp đã có; trọng tâm Buổi 2 là HTML và CSS.
-
-## 3. Kỹ thuật HTML5 và CSS3 đã thực hành
-
-| Kỹ thuật | Áp dụng trong bài |
+| Khu vực | Chức năng |
 | --- | --- |
-| HTML ngữ nghĩa | `header`, `nav`, `main`, `section`, `aside`, `article`, `footer` phân chia các khu vực. |
-| Tiêu đề và hình ảnh | `h1`, `h2`, `h3` tổ chức nội dung; `img` có `alt` mô tả ảnh. |
-| Biểu mẫu | `label`, `select`, `option`, `input`, `fieldset`, `legend` tạo các điều khiển lọc. |
-| Nội dung mở rộng | `details` và `summary` đóng/mở thông tin sản phẩm. |
-| Selector | Selector theo thẻ, class và phần tử nằm bên trong, như `.card`, `.price`, `.card h3`. |
-| Box Model | Điều chỉnh margin, padding, border, border-radius; sử dụng `box-sizing: border-box`. |
-| Flexbox | `.list-top` căn nhóm tiêu đề và nhóm sắp xếp; thực hành `justify-content`, `align-items`, `gap`, `flex-wrap`. |
-| CSS Grid | `.grid` chia danh sách thành các cột; thử hai và ba cột, thay đổi khoảng cách. |
-| Hình ảnh | `.photo img` dùng `width: 100%`, `height: auto`, `object-fit: contain`. |
-| Tương tác | Hover và transition cho `.card summary`; giữ focus-visible để nhận biết vị trí điều hướng bằng bàn phím. |
-| Media query | Điều chỉnh số cột theo chiều rộng cửa sổ. |
+| Cửa hàng | Xem poster, tên phim, thể loại, ngày phát hành, xếp hạng, tóm tắt và giá. |
+| Danh mục | Thêm, xem, sửa và xóa phim hoặc thể loại. Form phim nhận poster và giữ ảnh cũ khi sửa mà không chọn tệp mới. |
+| Giỏ hàng | Lưu theo phiên truy cập. Thêm lại một phim để tăng số lượng. Có thể xóa từng dòng và xem đơn giá, thành tiền, tổng tiền. |
+| Đặt hàng | Kiểm tra thông tin người nhận và lưu hóa đơn, chi tiết hóa đơn, thông tin giao hàng trong SQL Server. Sau khi lưu, giỏ được xóa và trang xác nhận hiện ra. |
+| Email | Ứng dụng thử gửi email xác nhận qua Gmail SMTP nếu đã cấu hình địa chỉ và App Password. |
 
-## 4. Hướng dẫn chạy website
+Dữ liệu thực hành gồm **Viễn Tưởng** (Hành trình sao Hỏa, Tín hiệu từ Europa), **Phiêu lưu** (Bí mật đảo Sương Mù, Chuyến tàu qua rừng tuyết) và **Hoạt hình** (Mèo Mây và thành phố bay). Cơ sở dữ liệu mới chỉ có cấu trúc bảng sau khi chạy migration. Thêm các thể loại và phim qua giao diện khi cần dựng lại dữ liệu demo.
 
-1. Tải toàn bộ repository bằng **Code → Download ZIP** và giải nén, hoặc clone repository.
-2. Giữ nguyên cấu trúc: `index.html` ở thư mục gốc, `style.css` trong `css/`, các ảnh trong `images/`, và `filter.js` ở thư mục gốc.
-3. Mở `index.html` bằng trình duyệt hoặc dùng Live Server trong VS Code.
-4. Bật JavaScript để sử dụng bộ lọc và sắp xếp. Font Montserrat được tải từ Google Fonts; khi không tải được, trình duyệt dùng font dự phòng sans-serif.
-5. Thử chọn nhóm “Làm sạch”, đổi mức giá, sắp xếp và mở/đóng “Xem thông tin”.
+## Công nghệ và cấu trúc
 
-Dự án không yêu cầu backend, cơ sở dữ liệu, Bootstrap hoặc Tailwind CSS.
+- **.NET 10, ASP.NET Core MVC, C# và Razor Views** xử lý yêu cầu và dựng trang. Bootstrap và CSS tùy chỉnh hỗ trợ bố cục responsive.
+- **Entity Framework Core 10 và SQL Server** quản lý dữ liệu và migration. **ASP.NET Core Identity** xử lý tài khoản, **Session** giữ giỏ hàng.
+- **Somee** là môi trường triển khai của bài thực hành.
 
-## 5. Những thay đổi trong Buổi 2
+| Vị trí trong `ASP-CORE` | Nội dung |
+| --- | --- |
+| [SourceCode/Models](SourceCode/Models) | Phim, thể loại, hóa đơn, chi tiết hóa đơn và thông tin giao hàng. |
+| [SourceCode/Controllers](SourceCode/Controllers) và [SourceCode/Views](SourceCode/Views) | Xử lý nghiệp vụ và giao diện. |
+| [SourceCode/Data](SourceCode/Data) và [SourceCode/Migrations](SourceCode/Migrations) | DbContext và các migration của SQL Server. |
+| [SourceCode/wwwroot](SourceCode/wwwroot) | CSS, JavaScript, Bootstrap và ảnh poster. |
+| [SourceCode/appsettings.example.json](SourceCode/appsettings.example.json) | Mẫu các khóa cấu hình SQL Server và email. |
+| `Report/` | Vị trí đặt `BaiTap_CaNhan_ASP_CORE_LMS.docx` và ảnh minh chứng trong `Report/images/`. |
 
-- Sửa lựa chọn “Làm sạch” bị thiếu thẻ mở `option`; khai báo giá trị các nhóm rõ ràng.
-- Bổ sung `aria-labelledby` cho từng `article`, liên kết với ID duy nhất của tiêu đề sản phẩm.
-- Đổi font mặc định từ Arial sang Montserrat.
-- Điều chỉnh viền, bo góc, padding, khoảng cách, tên và giá bằng các class chung của cả bốn thẻ sản phẩm.
-- Thử các cách căn Flexbox trong `.list-top`; chọn `space-between`, `flex-start`, `gap: 16px` và cho phép xuống dòng.
-- Thử Grid hai cột, ba cột và các khoảng cách; chọn cấu hình chính ba cột với `gap: 18px`.
-- Thêm hiệu ứng đổi màu khi hover và transition 0,2 giây cho “Xem thông tin”; giữ quy tắc focus-visible hiện có.
-- Chuyển ngưỡng một cột từ 359 px sang 420 px để dành thêm chiều rộng cho nội dung thẻ trên điện thoại nhỏ.
+`Movies.GenreID` liên kết phim với thể loại. Mỗi dòng `ChiTietHoaDons` tham chiếu một phim và một hóa đơn, đồng thời lưu số lượng. `ShippingDetails` được ghi cùng lần với hóa đơn và hiện chưa có khóa ngoại liên kết trực tiếp với `HoaDons`.
 
-### Kiểm tra và minh chứng
+## Chạy dự án trên máy cá nhân
 
-Quá trình thực hành, ảnh trước–sau, ảnh giao diện hoàn thiện, bảng kiểm thử và bảy câu trả lời kiến thức được trình bày trong báo cáo Word nộp kèm. Nội dung cần kiểm tra gồm tải HTML/CSS, ảnh, liên kết, lọc/sắp xếp, mở/đóng thông tin, hover/focus và bố cục màn hình nhỏ.
+### 1. Chuẩn bị dự án
 
-Sau khi cập nhật mã lên GitHub, cần mở lại bản triển khai để đối chiếu với bản chạy trên máy; việc có commit mới không thay thế cho kiểm tra giao diện.
+Cài **.NET 10 SDK** và chuẩn bị một cơ sở dữ liệu SQL Server thử nghiệm. Tài khoản SQL cần có quyền tạo hoặc cập nhật bảng để áp dụng migration. Có thể dùng SQL Server cục bộ hoặc cơ sở dữ liệu riêng trên Somee.
 
-## 6. Sử dụng AI và cách kiểm tra kết quả
+Mở PowerShell và chạy:
 
-Em sử dụng AI để hỗ trợ phân tích giao diện, giải thích mã và đề xuất các thay đổi nhỏ. Em tự chọn phạm vi, chỉnh sửa tệp trong VS Code, thử các thông số và đối chiếu trên trình duyệt.
+```powershell
+git clone https://github.com/ngthytrang/Tuan3_.git
+cd .\Tuan3_\ASP-CORE\SourceCode
+dotnet --version
+dotnet restore
+```
 
-Ví dụ, em đối chiếu lỗi thiếu thẻ mở `option` trong mã trước khi sửa. Khi AI nhận xét CSS cơ bản đã đáp ứng yêu cầu, em vẫn chọn đổi sang Montserrat theo mong muốn trình bày. Với Flexbox và Grid, em thử nhiều giá trị trước khi chọn cấu hình cuối.
+Nếu đã clone repo, mở PowerShell tại `ASP-CORE/SourceCode` và chạy từ lệnh `dotnet --version`.
 
-Nhật ký, prompt tiêu biểu và phần điều chỉnh được ghi trong [AI_USAGE.md](AI_USAGE.md). Các đề xuất như dùng Flexbox dọc trong thẻ hoặc chuẩn hóa khung ảnh bằng aspect-ratio không được ghi là đã thực hiện nếu chưa áp dụng trong mã cuối.
+### 2. Cấu hình SQL Server
 
-## 7. Đường dẫn dự án
+Chạy lệnh này để đặt chuỗi kết nối cho phiên PowerShell hiện tại. Nhập chuỗi kết nối khi được hỏi.
 
-- **Repository:** https://github.com/ngthytrang/-ecommerce-ui-improvement.
-- **Website:** https://ngthytrang.github.io/-ecommerce-ui-improvement./
+```powershell
+$env:ConnectionStrings__DefaultConnection = Read-Host "Nhập chuỗi kết nối SQL Server thử nghiệm"
+```
 
-Repository tiếp tục được sử dụng từ Buổi 1; lịch sử commit lưu các phiên bản mã nguồn trước đó.
+Ví dụ với SQL Server cục bộ và xác thực Windows:
+
+```text
+Server=localhost;Database=MvcMovieDemo;Trusted_Connection=True;TrustServerCertificate=True;
+```
+
+Thay tên máy chủ hoặc instance cho phù hợp. Nếu dùng Somee, lấy chuỗi kết nối từ trang quản lý cơ sở dữ liệu của tài khoản. Để lưu cấu hình riêng trên máy, có thể sao chép `appsettings.example.json` thành `appsettings.json` nếu chưa có file này, rồi điền khóa `ConnectionStrings:DefaultConnection`. `.gitignore` loại các file cấu hình thật khỏi Git.
+
+Email là tùy chọn. Khi cần kiểm thử, đặt hai biến môi trường `Email__Address` và `Email__AppPassword` trong phiên chạy. Dùng địa chỉ email thuộc quyền quản lý của người kiểm thử.
+
+### 3. Áp dụng migration và mở ứng dụng
+
+Nếu chưa có `dotnet-ef`, cài công cụ dòng lệnh EF Core 10 một lần:
+
+```powershell
+dotnet tool install --global dotnet-ef --version "10.0.*"
+```
+
+Sau đó chạy trong cùng phiên PowerShell đã cấu hình SQL Server:
+
+```powershell
+dotnet ef database update
+dotnet run --launch-profile https
+```
+
+Mở [https://localhost:7122](https://localhost:7122) hoặc địa chỉ Terminal in ra. Nếu HTTPS cục bộ cảnh báo chứng chỉ phát triển, chạy `dotnet dev-certs https --trust` và mở lại.
+
+## Kiểm thử nhanh
+
+1. Mở `/Genres` để tạo thể loại. Mở `/Movies/Create`, nhập phim, chọn thể loại, đặt ngày phát hành trong tương lai và tải poster. Kiểm tra phim hiện trên trang chủ.
+2. Dùng `/Movies/Details/{id}` và `/Movies/Edit/{id}` để xem và sửa phim. Thay `{id}` bằng mã phim trong bảng `Movies`. Khi lưu bản sửa mà không tải ảnh mới, kiểm tra lại poster hiện có.
+3. Nhấn **Thêm vào giỏ** hai lần với cùng một phim. Kiểm tra số lượng, đơn giá, thành tiền và tổng tiền, rồi thử xóa một dòng ở `/Movies/Cart`.
+4. Thêm lại phim, mở **Thanh toán** và dùng thông tin thử nghiệm, ví dụ `Khách thử nghiệm`, `demo@example.invalid`, `Địa chỉ mẫu`, `0900000000`. Kiểm tra trang xác nhận, giỏ hàng đã trống và bản ghi mới trong `HoaDons`, `ChiTietHoaDons` và `ShippingDetails`.
+5. Thu hẹp cửa sổ trình duyệt hoặc bật chế độ điện thoại để kiểm tra poster, lưới phim và nút giỏ hàng.
+
+## Triển khai Somee
+
+Từ `SourceCode`, xuất bản ở chế độ Release:
+
+```powershell
+dotnet publish -c Release -o ./publish
+```
+
+Trên Somee, cấu hình kết nối SQL Server cho môi trường chạy. Nén **nội dung bên trong** thư mục `publish` để `web.config` nằm ở gốc tệp ZIP. Dùng **Upload and Extract** trong File Manager để giải nén vào thư mục gốc của website. Poster có đường dẫn `/images/...` cần có tệp tương ứng trong `wwwroot/images` trên hosting.
+
+[Địa chỉ Somee của bài thực hành](http://uehmovie31241026274.somee.com/)
