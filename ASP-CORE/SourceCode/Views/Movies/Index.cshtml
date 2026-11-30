@@ -2,43 +2,49 @@
 @using System.Globalization
 
 @{
-    ViewData["Title"] = "Danh sách phim";
+    ViewData["Title"] = "Cửa hàng phim trực tuyến";
     var money = CultureInfo.GetCultureInfo("vi-VN");
     var movies = Model.ToList();
-    var covers = movies.Where(movie => !string.IsNullOrWhiteSpace(movie.PicturePath) &&
-                                       !movie.PicturePath.StartsWith("/images/no-image"))
-                       .Take(3)
-                       .ToList();
+    string PosterFor(Movie movie) =>
+        string.IsNullOrWhiteSpace(movie.PicturePath) || movie.PicturePath == "/images/no-image.jpg"
+            ? "/images/no-image.jpeg"
+            : movie.PicturePath;
 }
 
-<header class="catalog-hero">
+<header class="catalog-hero @(movies.Count == 0 ? "catalog-hero-empty" : "")">
     <div class="hero-light" aria-hidden="true"></div>
     <div class="hero-copy">
-        <div class="hero-ticket" aria-hidden="true">
-            <svg class="store-icon" focusable="false"><use href="#icon-ticket"></use></svg>
-        </div>
-        <h1>Cửa hàng phim <span>trực tuyến</span></h1>
+        <h1>Bước vào thế giới <span>điện ảnh</span></h1>
         <a class="btn btn-primary" href="#danh-sach-phim">
             <svg class="store-icon" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg>
             <span>Khám phá phim</span>
         </a>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-        @foreach (var movie in covers)
-        {
-            <div class="hero-poster">
-                <div class="hero-poster-frame">
-                    <img src="@movie.PicturePath" alt="" />
-                </div>
+    @if (movies.Count > 0)
+    {
+        <div id="hero-carousel" class="hero-visual carousel slide carousel-fade" aria-label="Ảnh các phim trong danh sách">
+            <div class="carousel-inner">
+                @for (var index = 0; index < movies.Count; index++)
+                {
+                    var movie = movies[index];
+                    <div class="carousel-item @(index == 0 ? "active" : "")">
+                        <img src="@Url.Content(PosterFor(movie))" alt="Poster @movie.Title" />
+                    </div>
+                }
             </div>
-        }
-        <svg class="store-icon hero-sparkle hero-sparkle-top" focusable="false"><use href="#icon-sparkle"></use></svg>
-        <svg class="store-icon hero-sparkle hero-sparkle-bottom" focusable="false"><use href="#icon-sparkle"></use></svg>
-        <svg class="store-icon hero-sparkle hero-sparkle-side" focusable="false"><use href="#icon-sparkle"></use></svg>
-        <span class="hero-popcorn">
-            <svg class="store-icon" focusable="false"><use href="#icon-popcorn"></use></svg>
-        </span>
-    </div>
+            @if (movies.Count > 1)
+            {
+                <div class="hero-carousel-controls">
+                    <button type="button" data-bs-target="#hero-carousel" data-bs-slide="prev" aria-label="Ảnh trước">
+                        <svg class="store-icon" aria-hidden="true"><use href="#icon-back"></use></svg>
+                    </button>
+                    <button type="button" data-bs-target="#hero-carousel" data-bs-slide="next" aria-label="Ảnh tiếp theo">
+                        <svg class="store-icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                    </button>
+                </div>
+            }
+        </div>
+    }
 </header>
 
 <div class="catalog-heading">
@@ -58,14 +64,9 @@ else
     <div class="movie-grid">
         @foreach (var movie in movies)
         {
-            var poster = string.IsNullOrWhiteSpace(movie.PicturePath) ||
-                         movie.PicturePath == "/images/no-image.jpg"
-                ? "/images/no-image.jpeg"
-                : movie.PicturePath;
-
             <article class="movie-card">
                 <div class="poster-frame">
-                    <img src="@poster" alt="Poster @movie.Title" loading="lazy" />
+                    <img src="@Url.Content(PosterFor(movie))" alt="Poster @movie.Title" loading="lazy" />
                 </div>
                 <div class="movie-content">
                     <div class="movie-meta">
