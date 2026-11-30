@@ -1,0 +1,48 @@
+@model _31241026274_NguyenLinhThuyTrang.Models.HoaDon
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<h2>Giỏ hàng</h2>
+
+<table id="cartTable" class="table">
+    <thead>
+        <tr>
+            <th>Số lượng</th>
+            <th>Sản phẩm</th>
+            <th class="text-end">Đơn giá</th>
+            <th class="text-end">Thành tiền</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ChiTietHoaDons)
+        {
+            <tr>
+                <td>@item.SoLuong</td>
+                <td>@item.MovieObj.Title</td>
+                <td class="text-end">@item.MovieObj.Price.ToString("N0") ₫</td>
+                <td class="text-end">@((item.SoLuong * item.MovieObj.Price).ToString("N0")) ₫</td>
+                <td>
+                    <a class="btn btn-sm btn-warning"
+                       asp-action="RemoveFromCart" asp-route-maMovies="@item.MaMovie">
+                        Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <th colspan="3" class="text-end">Tổng tiền</th>
+            <th class="text-end">@Model.TongTien.ToString("N0") ₫</th>
+            <td></td>
+        </tr>
+    </tfoot>
+</table>
+
+<div class="text-center">
+    <a class="btn btn-outline-primary" asp-action="Index">Tiếp tục mua sắm</a>
+    <a class="btn btn-primary" asp-action="Checkout">Thanh toán</a>
+</div>

@@ -1,0 +1,9 @@
+﻿bin/
+obj/
+publish/
+.vs/
+*.zip
+*.db
+appsettings.json
+appsettings.*.json
+!appsettings.example.json

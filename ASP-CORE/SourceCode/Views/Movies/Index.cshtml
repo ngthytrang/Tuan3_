@@ -1,0 +1,28 @@
+@model IEnumerable<_31241026274_NguyenLinhThuyTrang.Models.Movie>
+
+@{
+    ViewData["Title"] = "Danh sách phim";
+}
+
+<h2>31241026274 - Nguyễn Linh Thùy Trang</h2>
+
+<div class="container">
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <img src="@(item.PicturePath ?? "/images/no-image.jpg")"
+                     alt="@item.Title" style="width: 200px; max-width: 100%;" />
+
+                <p><strong>Tiêu đề:</strong> @item.Title</p>
+                <p><strong>Xếp hạng:</strong> @item.Rated</p>
+                <p><strong>Giá:</strong> @Html.DisplayFor(modelItem => item.Price) ₫</p>
+                <p><strong>Tóm tắt:</strong> @item.Summary</p>
+                <p><strong>Ngày phát hành:</strong> @item.ReleaseDate.ToString("dd/MM/yyyy")</p>
+                <p><strong>Thể loại:</strong> @item.GenreObj?.Name</p>
+
+                <a class="btn btn-primary" asp-action="AddToCart" asp-route-id="@item.ID">Mua</a>
+            </div>
+        }
+    </div>
+</div>
